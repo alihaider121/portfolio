@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background-color: #0b0f19;
+  color: #e2e8f0;
+  min-height: 100%;
+}
+
+body {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(16, 185, 129, 0.12), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: auto, 24px 24px;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.35);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+@layer components {
+  .container-x {
+    @apply max-w-6xl mx-auto px-6 sm:px-8;
+  }
+  .section {
+    @apply py-24 sm:py-32;
+  }
+  .eyebrow {
+    @apply font-mono text-sm text-accent uppercase tracking-widest;
+  }
+  .h-section {
+    @apply text-3xl sm:text-4xl font-semibold text-white mt-3 mb-12;
+  }
+  .card {
+    @apply bg-surface/60 backdrop-blur border border-line rounded-xl;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-muted border border-line bg-elevated/60;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 px-5 py-2.5 rounded-lg font-medium text-sm transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-bg hover:bg-accent-dim;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-white hover:border-accent hover:text-accent;
+  }
+}
